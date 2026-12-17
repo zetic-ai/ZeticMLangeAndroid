@@ -39,20 +39,21 @@ Then declare the SDK as usual:
 
 ```kotlin
 dependencies {
-    implementation("com.zeticai.mlange:mlange:1.13.0")
+    implementation("com.zeticai.mlange:mlange:1.15.0")
 }
 ```
 
 The tag and version must match. For example, Gradle resolves the aggregate
-metadata for `1.13.0` from
-`releases/download/1.13.0/mlange-1.13.0.module` and follows its transitive
+metadata for `1.15.0` from
+`releases/download/1.15.0/mlange-1.15.0.module` and follows its transitive
 dependencies from the same release.
 
 ## Integrity and provenance
 
 Every release includes `release-manifest.json` and `SHA256SUMS`.
-`SHA256SUMS` lists the SHA-256 digest of every asset the manifest names and of
-the manifest itself.
+`SHA256SUMS` lists the SHA-256 digest of every release asset except the
+Maven-layout publication ZIP and `SHA256SUMS` itself. The manifest records the
+ZIP's digest instead (`publication_bundle`).
 
 From `1.15.1`, the manifest uses `schema_version` 2 and records:
 
