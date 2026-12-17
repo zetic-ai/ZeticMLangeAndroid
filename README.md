@@ -39,21 +39,34 @@ Then declare the SDK as usual:
 
 ```kotlin
 dependencies {
-    implementation("com.zeticai.mlange:mlange:1.13.0")
+    implementation("com.zeticai.mlange:mlange:1.15.0")
 }
 ```
 
 The tag and version must match. For example, Gradle resolves the aggregate
-metadata for `1.13.0` from
-`releases/download/1.13.0/mlange-1.13.0.module` and follows its transitive
+metadata for `1.15.0` from
+`releases/download/1.15.0/mlange-1.15.0.module` and follows its transitive
 dependencies from the same release.
 
 ## Integrity and provenance
 
-Every release includes `release-manifest.json` and `SHA256SUMS`. The manifest
-records the source SDK commit, build infrastructure commit, native dependency
-pin, source bundle digest, and SHA-256 digest for every published asset.
+Every release includes `release-manifest.json` and `SHA256SUMS`.
+`SHA256SUMS` lists the SHA-256 digest of every release asset except the
+Maven-layout publication ZIP and `SHA256SUMS` itself. The manifest records the
+ZIP's digest instead (`publication_bundle`).
+
+From `1.15.1`, the manifest uses `schema_version` 2 and records:
+
+- `version` and `release_repository`
+- `publication_bundle`: the name, size (`size_bytes`), and SHA-256 digest
+  (`sha256`) of the Maven-layout publication ZIP attached to the release
+- `assets`: for every published asset, its `name`, Maven `group` and `module`,
+  size (`size_bytes`), and SHA-256 digest (`sha256`)
+
+Releases up to and including `1.15.0` keep their original `schema_version` 1
+manifests. Those also carry source provenance fields (source SDK commit, build
+infrastructure commit, and native dependency pin) in a `source` block, with the
+publication bundle digest nested inside it.
 
 Binary artifacts are release assets only; they are never committed to this Git
-repository. Use `scripts/prepare_release_assets.py` to derive a release asset
-set and its manifest from a verified Android publication bundle.
+repository.
