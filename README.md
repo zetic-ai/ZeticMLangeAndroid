@@ -39,13 +39,13 @@ Then declare the SDK as usual:
 
 ```kotlin
 dependencies {
-    implementation("com.zeticai.mlange:mlange:1.15.0")
+    implementation("com.zeticai.mlange:mlange:1.15.1")
 }
 ```
 
 The tag and version must match. For example, Gradle resolves the aggregate
-metadata for `1.15.0` from
-`releases/download/1.15.0/mlange-1.15.0.module` and follows its transitive
+metadata for `1.15.1` from
+`releases/download/1.15.1/mlange-1.15.1.module` and follows its transitive
 dependencies from the same release.
 
 ## Integrity and provenance
